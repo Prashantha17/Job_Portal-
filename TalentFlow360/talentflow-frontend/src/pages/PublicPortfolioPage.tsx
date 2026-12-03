@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import {
   Globe, Mail, Phone, MapPin, Briefcase, GraduationCap,
-  Award, Code2, Download, Share2, Sun, Moon, ArrowLeft,
+  Code2, Download, Share2, Sun, Moon, ArrowLeft,
   CheckCircle2, ExternalLink, Github, Linkedin, Sparkles,
-  Layers, Send, Copy, Check, MessageSquare
+  Layers, Send, Copy, Check
 } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import profileService, { CandidateProfile } from '../services/profileService';
@@ -19,8 +19,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
   onNavigateHome,
 }) => {
   const [profile, setProfile] = useState<CandidateProfile | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [, setLoading] = useState(true);
+  const [, setError] = useState<string | null>(null);
   const [darkMode, setDarkMode] = useState(false);
   const [activeSkillCategory, setActiveSkillCategory] = useState<string>('ALL');
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
@@ -174,20 +174,18 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
 
   return (
     <div className={`min-h-screen transition-colors duration-200 ${darkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-800'}`}>
-      
+
       {/* ------------------------------------------------------------- */}
       {/* Top Floating Glass Navigation Header                          */}
       {/* ------------------------------------------------------------- */}
-      <header className={`sticky top-0 z-40 backdrop-blur-md border-b transition-colors print:hidden ${
-        darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white/80 border-slate-200'
-      }`}>
+      <header className={`sticky top-0 z-40 backdrop-blur-md border-b transition-colors print:hidden ${darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white/80 border-slate-200'
+        }`}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={onNavigateHome ? onNavigateHome : () => (window.location.hash = '#home')}
-              className={`flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
-                darkMode ? 'text-slate-300 hover:text-white bg-slate-800/80' : 'text-slate-600 hover:text-slate-900 bg-slate-100'
-              }`}
+              className={`flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl transition-all cursor-pointer ${darkMode ? 'text-slate-300 hover:text-white bg-slate-800/80' : 'text-slate-600 hover:text-slate-900 bg-slate-100'
+                }`}
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Back to Job Portal
             </button>
@@ -205,9 +203,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
             {/* Theme Toggle Button */}
             <button
               onClick={() => setDarkMode(!darkMode)}
-              className={`p-2 rounded-xl transition-all cursor-pointer ${
-                darkMode ? 'text-amber-400 hover:bg-slate-800' : 'text-slate-600 hover:bg-slate-100'
-              }`}
+              className={`p-2 rounded-xl transition-all cursor-pointer ${darkMode ? 'text-amber-400 hover:bg-slate-800' : 'text-slate-600 hover:bg-slate-100'
+                }`}
               title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -239,9 +236,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
       {/* ------------------------------------------------------------- */}
       {/* Hero Header Section                                           */}
       {/* ------------------------------------------------------------- */}
-      <section className={`relative overflow-hidden pt-12 pb-16 border-b ${
-        darkMode ? 'border-slate-800/80' : 'border-slate-200'
-      }`}>
+      <section className={`relative overflow-hidden pt-12 pb-16 border-b ${darkMode ? 'border-slate-800/80' : 'border-slate-200'
+        }`}>
         {/* Glow ambient blurs */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -255,42 +251,37 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
                   {activeProfile.firstName?.[0] || 'A'}{activeProfile.lastName?.[0] || 'M'}
                 </div>
               </div>
-              <div className={`absolute -bottom-2 -right-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white shadow-md flex items-center gap-1 border-2 ${
-                darkMode ? 'border-slate-950' : 'border-white'
-              }`}>
+              <div className={`absolute -bottom-2 -right-2 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white shadow-md flex items-center gap-1 border-2 ${darkMode ? 'border-slate-950' : 'border-white'
+                }`}>
                 <CheckCircle2 className="w-3 h-3 fill-white text-emerald-500" /> Verified
               </div>
             </div>
 
             {/* Profile Info */}
             <div className="flex-1 min-w-0">
-              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border mb-3 ${
-                darkMode
+              <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border mb-3 ${darkMode
                   ? 'bg-brand-950/60 text-brand-300 border-brand-800/80'
                   : 'bg-brand-50 text-brand-700 border-brand-200'
-              }`}>
+                }`}>
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 Available for Senior Engineering Roles
               </div>
 
-              <h1 className={`text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight ${
-                darkMode ? 'text-white' : 'text-slate-900'
-              }`}>
+              <h1 className={`text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight ${darkMode ? 'text-white' : 'text-slate-900'
+                }`}>
                 {activeProfile.fullName}
               </h1>
 
               {activeProfile.headline && (
-                <p className={`text-sm sm:text-base font-semibold mt-2 ${
-                  darkMode ? 'text-brand-400' : 'text-brand-600'
-                }`}>
+                <p className={`text-sm sm:text-base font-semibold mt-2 ${darkMode ? 'text-brand-400' : 'text-brand-600'
+                  }`}>
                   {activeProfile.headline}
                 </p>
               )}
 
               {/* Location, Phone, Email Badges */}
-              <div className={`flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2 mt-4 text-xs ${
-                darkMode ? 'text-slate-300' : 'text-slate-600'
-              }`}>
+              <div className={`flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2 mt-4 text-xs ${darkMode ? 'text-slate-300' : 'text-slate-600'
+                }`}>
                 {activeProfile.location && (
                   <span className="flex items-center gap-1.5">
                     <MapPin className={`w-3.5 h-3.5 ${darkMode ? 'text-slate-400' : 'text-slate-500'}`} /> {activeProfile.location}
@@ -299,9 +290,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
                 {activeProfile.email && (
                   <button
                     onClick={handleCopyEmail}
-                    className={`flex items-center gap-1.5 transition-colors cursor-pointer ${
-                      darkMode ? 'hover:text-brand-400' : 'hover:text-brand-600'
-                    }`}
+                    className={`flex items-center gap-1.5 transition-colors cursor-pointer ${darkMode ? 'hover:text-brand-400' : 'hover:text-brand-600'
+                      }`}
                     title="Click to copy email"
                   >
                     <Mail className={`w-3.5 h-3.5 ${darkMode ? 'text-slate-400' : 'text-slate-500'}`} />
@@ -323,9 +313,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
                     href={activeProfile.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`p-2 rounded-xl border transition-all ${
-                      darkMode ? 'border-slate-800 hover:bg-slate-800 text-slate-300' : 'border-slate-200 hover:bg-slate-100 text-slate-700'
-                    }`}
+                    className={`p-2 rounded-xl border transition-all ${darkMode ? 'border-slate-800 hover:bg-slate-800 text-slate-300' : 'border-slate-200 hover:bg-slate-100 text-slate-700'
+                      }`}
                     title="GitHub Profile"
                   >
                     <Github className="w-4 h-4" />
@@ -336,9 +325,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
                     href={activeProfile.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`p-2 rounded-xl border transition-all ${
-                      darkMode ? 'border-slate-800 hover:bg-slate-800 text-blue-400' : 'border-slate-200 hover:bg-slate-100 text-blue-600'
-                    }`}
+                    className={`p-2 rounded-xl border transition-all ${darkMode ? 'border-slate-800 hover:bg-slate-800 text-blue-400' : 'border-slate-200 hover:bg-slate-100 text-blue-600'
+                      }`}
                     title="LinkedIn Profile"
                   >
                     <Linkedin className="w-4 h-4" />
@@ -349,15 +337,14 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
                     href={activeProfile.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`p-2 rounded-xl border transition-all ${
-                      darkMode ? 'border-slate-800 hover:bg-slate-800 text-emerald-400' : 'border-slate-200 hover:bg-slate-100 text-emerald-600'
-                    }`}
+                    className={`p-2 rounded-xl border transition-all ${darkMode ? 'border-slate-800 hover:bg-slate-800 text-emerald-400' : 'border-slate-200 hover:bg-slate-100 text-emerald-600'
+                      }`}
                     title="Personal Website"
                   >
                     <Globe className="w-4 h-4" />
                   </a>
                 )}
-                
+
                 <button
                   type="button"
                   onClick={() => setIsContactModalOpen(true)}
@@ -371,12 +358,10 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
 
           {/* About Bio Section */}
           {activeProfile.bio && (
-            <div className={`mt-8 p-6 rounded-2xl border leading-relaxed text-xs sm:text-sm ${
-              darkMode ? 'bg-slate-900/60 border-slate-800 text-slate-300' : 'bg-white border-slate-200/80 text-slate-700 shadow-xs'
-            }`}>
-              <h3 className={`text-xs font-extrabold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${
-                darkMode ? 'text-slate-400' : 'text-slate-500'
+            <div className={`mt-8 p-6 rounded-2xl border leading-relaxed text-xs sm:text-sm ${darkMode ? 'bg-slate-900/60 border-slate-800 text-slate-300' : 'bg-white border-slate-200/80 text-slate-700 shadow-xs'
               }`}>
+              <h3 className={`text-xs font-extrabold uppercase tracking-wider mb-2 flex items-center gap-1.5 ${darkMode ? 'text-slate-400' : 'text-slate-500'
+                }`}>
                 <Sparkles className="w-3.5 h-3.5 text-brand-500" /> Executive Engineering Summary
               </h3>
               <p>{activeProfile.bio}</p>
@@ -385,36 +370,32 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
 
           {/* Highlights Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mt-8">
-            <div className={`p-4 rounded-2xl border text-center ${
-              darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
-            }`}>
+            <div className={`p-4 rounded-2xl border text-center ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
+              }`}>
               <div className={`text-2xl font-black ${darkMode ? 'text-brand-400' : 'text-brand-600'}`}>
                 {activeProfile.totalExperienceYears || '5+'} <span className={`text-xs font-bold ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>Yrs</span>
               </div>
               <div className={`text-[11px] font-medium mt-0.5 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Industry Experience</div>
             </div>
 
-            <div className={`p-4 rounded-2xl border text-center ${
-              darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
-            }`}>
+            <div className={`p-4 rounded-2xl border text-center ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
+              }`}>
               <div className={`text-2xl font-black ${darkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>
                 94%
               </div>
               <div className={`text-[11px] font-medium mt-0.5 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>ATS Compatibility</div>
             </div>
 
-            <div className={`p-4 rounded-2xl border text-center ${
-              darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
-            }`}>
+            <div className={`p-4 rounded-2xl border text-center ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
+              }`}>
               <div className={`text-2xl font-black ${darkMode ? 'text-indigo-400' : 'text-indigo-600'}`}>
                 {activeProfile.skills.length}
               </div>
               <div className={`text-[11px] font-medium mt-0.5 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>Verified Skills</div>
             </div>
 
-            <div className={`p-4 rounded-2xl border text-center ${
-              darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
-            }`}>
+            <div className={`p-4 rounded-2xl border text-center ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
+              }`}>
               <div className={`text-2xl font-black ${darkMode ? 'text-purple-400' : 'text-purple-600'}`}>
                 100%
               </div>
@@ -427,14 +408,12 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
       {/* ------------------------------------------------------------- */}
       {/* Technical Skills Matrix Section                               */}
       {/* ------------------------------------------------------------- */}
-      <section className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b ${
-        darkMode ? 'border-slate-800/80' : 'border-slate-200'
-      }`}>
+      <section className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b ${darkMode ? 'border-slate-800/80' : 'border-slate-200'
+        }`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h2 className={`text-xl sm:text-2xl font-extrabold flex items-center gap-2 ${
-              darkMode ? 'text-white' : 'text-slate-900'
-            }`}>
+            <h2 className={`text-xl sm:text-2xl font-extrabold flex items-center gap-2 ${darkMode ? 'text-white' : 'text-slate-900'
+              }`}>
               <Code2 className={`w-5 h-5 ${darkMode ? 'text-brand-400' : 'text-brand-600'}`} /> Technical Skills & Mastery
             </h2>
             <p className={`text-xs mt-1 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -448,13 +427,12 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
               <button
                 key={cat}
                 onClick={() => setActiveSkillCategory(cat)}
-                className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
-                  activeSkillCategory === cat
+                className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${activeSkillCategory === cat
                     ? 'bg-brand-600 text-white shadow-xs'
                     : darkMode
                       ? 'bg-slate-900 text-slate-300 hover:text-white border border-slate-800'
                       : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
-                }`}
+                  }`}
               >
                 {cat}
               </button>
@@ -464,9 +442,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
 
         {/* Skills Grid */}
         {filteredSkills.length === 0 ? (
-          <div className={`p-6 rounded-2xl border text-center text-xs ${
-            darkMode ? 'bg-slate-900/40 border-slate-800 text-slate-400' : 'bg-white border-slate-200/80 text-slate-500'
-          }`}>
+          <div className={`p-6 rounded-2xl border text-center text-xs ${darkMode ? 'bg-slate-900/40 border-slate-800 text-slate-400' : 'bg-white border-slate-200/80 text-slate-500'
+            }`}>
             No skills added to this portfolio yet. Add skills in your Candidate Career Hub to showcase them here.
           </div>
         ) : (
@@ -479,33 +456,29 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
               return (
                 <div
                   key={skill.id || skill.skillName}
-                  className={`p-3.5 rounded-2xl border transition-all ${
-                    darkMode ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700' : 'bg-white border-slate-200/80 hover:border-brand-300 shadow-xs'
-                  }`}
+                  className={`p-3.5 rounded-2xl border transition-all ${darkMode ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700' : 'bg-white border-slate-200/80 hover:border-brand-300 shadow-xs'
+                    }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className={`text-xs font-bold ${darkMode ? 'text-white' : 'text-slate-900'}`}>
                       {skill.skillName}
                     </span>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                      isExpert
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isExpert
                         ? darkMode ? 'bg-emerald-950 text-emerald-300' : 'bg-emerald-100 text-emerald-700'
                         : isAdv
                           ? darkMode ? 'bg-blue-950 text-blue-300' : 'bg-blue-100 text-blue-700'
                           : darkMode ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'
-                    }`}>
+                      }`}>
                       {skill.proficiencyLevel}
                     </span>
                   </div>
 
                   {/* Progress bar */}
-                  <div className={`w-full h-1.5 rounded-full overflow-hidden mb-1.5 ${
-                    darkMode ? 'bg-slate-800' : 'bg-slate-100'
-                  }`}>
+                  <div className={`w-full h-1.5 rounded-full overflow-hidden mb-1.5 ${darkMode ? 'bg-slate-800' : 'bg-slate-100'
+                    }`}>
                     <div
-                      className={`h-full rounded-full ${
-                        isExpert ? 'bg-gradient-to-r from-emerald-500 to-teal-500' : 'bg-gradient-to-r from-brand-500 to-indigo-500'
-                      }`}
+                      className={`h-full rounded-full ${isExpert ? 'bg-gradient-to-r from-emerald-500 to-teal-500' : 'bg-gradient-to-r from-brand-500 to-indigo-500'
+                        }`}
                       style={{ width: `${percentage}%` }}
                     />
                   </div>
@@ -524,12 +497,10 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
       {/* ------------------------------------------------------------- */}
       {/* Work Experience Timeline Section                              */}
       {/* ------------------------------------------------------------- */}
-      <section className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b ${
-        darkMode ? 'border-slate-800/80' : 'border-slate-200'
-      }`}>
-        <h2 className={`text-xl sm:text-2xl font-extrabold flex items-center gap-2 mb-2 ${
-          darkMode ? 'text-white' : 'text-slate-900'
+      <section className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b ${darkMode ? 'border-slate-800/80' : 'border-slate-200'
         }`}>
+        <h2 className={`text-xl sm:text-2xl font-extrabold flex items-center gap-2 mb-2 ${darkMode ? 'text-white' : 'text-slate-900'
+          }`}>
           <Briefcase className={`w-5 h-5 ${darkMode ? 'text-indigo-400' : 'text-indigo-600'}`} /> Work Experience & Career Journey
         </h2>
         <p className={`text-xs mb-8 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -537,45 +508,38 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
         </p>
 
         {activeProfile.experiences.length === 0 ? (
-          <div className={`p-6 rounded-2xl border text-center text-xs ${
-            darkMode ? 'bg-slate-900/40 border-slate-800 text-slate-400' : 'bg-white border-slate-200/80 text-slate-500'
-          }`}>
+          <div className={`p-6 rounded-2xl border text-center text-xs ${darkMode ? 'bg-slate-900/40 border-slate-800 text-slate-400' : 'bg-white border-slate-200/80 text-slate-500'
+            }`}>
             No work experience entries added yet.
           </div>
         ) : (
-          <div className={`relative border-l-2 ml-4 sm:ml-6 space-y-8 ${
-            darkMode ? 'border-brand-500/25' : 'border-brand-500/30'
-          }`}>
+          <div className={`relative border-l-2 ml-4 sm:ml-6 space-y-8 ${darkMode ? 'border-brand-500/25' : 'border-brand-500/30'
+            }`}>
             {activeProfile.experiences.map((exp) => (
               <div key={exp.id || exp.jobTitle} className="relative pl-6 sm:pl-8 group">
                 {/* Timeline dot */}
-                <div className={`absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-4 transition-transform group-hover:scale-125 ${
-                  darkMode ? 'border-slate-950' : 'border-white'
-                } ${
-                  exp.isCurrent
+                <div className={`absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-4 transition-transform group-hover:scale-125 ${darkMode ? 'border-slate-950' : 'border-white'
+                  } ${exp.isCurrent
                     ? 'bg-emerald-500 shadow-md shadow-emerald-500/30'
                     : 'bg-brand-500'
-                }`} />
+                  }`} />
 
-                <div className={`p-5 rounded-2xl border transition-all ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
-                }`}>
+                <div className={`p-5 rounded-2xl border transition-all ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
+                  }`}>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
                     <h3 className={`text-base font-extrabold ${darkMode ? 'text-white' : 'text-slate-900'}`}>
                       {exp.jobTitle}
                     </h3>
-                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center w-fit ${
-                      exp.isCurrent
+                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center w-fit ${exp.isCurrent
                         ? darkMode ? 'bg-emerald-950 text-emerald-300 border border-emerald-800' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'
                         : darkMode ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-600'
-                    }`}>
+                      }`}>
                       {exp.startDate} – {exp.isCurrent ? 'Present' : exp.endDate || 'Completed'}
                     </span>
                   </div>
 
-                  <div className={`flex items-center gap-2 text-xs font-bold mb-3 ${
-                    darkMode ? 'text-brand-400' : 'text-brand-600'
-                  }`}>
+                  <div className={`flex items-center gap-2 text-xs font-bold mb-3 ${darkMode ? 'text-brand-400' : 'text-brand-600'
+                    }`}>
                     <span>{exp.companyName}</span>
                     {exp.location && (
                       <>
@@ -586,9 +550,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
                   </div>
 
                   {exp.description && (
-                    <div className={`text-xs leading-relaxed whitespace-pre-line space-y-1 ${
-                      darkMode ? 'text-slate-300' : 'text-slate-600'
-                    }`}>
+                    <div className={`text-xs leading-relaxed whitespace-pre-line space-y-1 ${darkMode ? 'text-slate-300' : 'text-slate-600'
+                      }`}>
                       {exp.description}
                     </div>
                   )}
@@ -602,12 +565,10 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
       {/* ------------------------------------------------------------- */}
       {/* Featured Projects Showcase                                    */}
       {/* ------------------------------------------------------------- */}
-      <section className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b ${
-        darkMode ? 'border-slate-800/80' : 'border-slate-200'
-      }`}>
-        <h2 className={`text-xl sm:text-2xl font-extrabold flex items-center gap-2 mb-2 ${
-          darkMode ? 'text-white' : 'text-slate-900'
+      <section className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b ${darkMode ? 'border-slate-800/80' : 'border-slate-200'
         }`}>
+        <h2 className={`text-xl sm:text-2xl font-extrabold flex items-center gap-2 mb-2 ${darkMode ? 'text-white' : 'text-slate-900'
+          }`}>
           <Layers className={`w-5 h-5 ${darkMode ? 'text-purple-400' : 'text-purple-600'}`} /> Featured Engineering Projects
         </h2>
         <p className={`text-xs mb-6 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -618,9 +579,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
           {featuredProjects.map((proj, idx) => (
             <div
               key={idx}
-              className={`p-5 rounded-2xl border flex flex-col justify-between transition-all hover:-translate-y-1 ${
-                darkMode ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700' : 'bg-white border-slate-200/80 hover:border-brand-300 shadow-xs'
-              }`}
+              className={`p-5 rounded-2xl border flex flex-col justify-between transition-all hover:-translate-y-1 ${darkMode ? 'bg-slate-900/60 border-slate-800 hover:border-slate-700' : 'bg-white border-slate-200/80 hover:border-brand-300 shadow-xs'
+                }`}
             >
               <div>
                 <h3 className={`font-extrabold text-sm mb-1.5 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
@@ -635,9 +595,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
                   {proj.tech.map(t => (
                     <span
                       key={t}
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
-                        darkMode ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'
-                      }`}
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${darkMode ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'
+                        }`}
                     >
                       {t}
                     </span>
@@ -645,24 +604,21 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
                 </div>
               </div>
 
-              <div className={`pt-3 border-t flex items-center justify-between text-xs ${
-                darkMode ? 'border-slate-800' : 'border-slate-100'
-              }`}>
+              <div className={`pt-3 border-t flex items-center justify-between text-xs ${darkMode ? 'border-slate-800' : 'border-slate-100'
+                }`}>
                 <a
                   href={proj.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`font-bold flex items-center gap-1 ${
-                    darkMode ? 'text-slate-300 hover:text-brand-400' : 'text-slate-600 hover:text-brand-600'
-                  }`}
+                  className={`font-bold flex items-center gap-1 ${darkMode ? 'text-slate-300 hover:text-brand-400' : 'text-slate-600 hover:text-brand-600'
+                    }`}
                 >
                   <Github className="w-3.5 h-3.5" /> Source Code
                 </a>
                 <a
                   href={proj.demo}
-                  className={`font-bold hover:underline flex items-center gap-1 ${
-                    darkMode ? 'text-brand-400' : 'text-brand-600'
-                  }`}
+                  className={`font-bold hover:underline flex items-center gap-1 ${darkMode ? 'text-brand-400' : 'text-brand-600'
+                    }`}
                 >
                   Live App <ExternalLink className="w-3 h-3" />
                 </a>
@@ -675,12 +631,10 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
       {/* ------------------------------------------------------------- */}
       {/* Education & Credentials                                       */}
       {/* ------------------------------------------------------------- */}
-      <section className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b ${
-        darkMode ? 'border-slate-800/80' : 'border-slate-200'
-      }`}>
-        <h2 className={`text-xl sm:text-2xl font-extrabold flex items-center gap-2 mb-2 ${
-          darkMode ? 'text-white' : 'text-slate-900'
+      <section className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b ${darkMode ? 'border-slate-800/80' : 'border-slate-200'
         }`}>
+        <h2 className={`text-xl sm:text-2xl font-extrabold flex items-center gap-2 mb-2 ${darkMode ? 'text-white' : 'text-slate-900'
+          }`}>
           <GraduationCap className={`w-5 h-5 ${darkMode ? 'text-emerald-400' : 'text-emerald-600'}`} /> Education & Credentials
         </h2>
         <p className={`text-xs mb-6 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -688,9 +642,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
         </p>
 
         {activeProfile.educations.length === 0 ? (
-          <div className={`p-6 rounded-2xl border text-center text-xs ${
-            darkMode ? 'bg-slate-900/40 border-slate-800 text-slate-400' : 'bg-white border-slate-200/80 text-slate-500'
-          }`}>
+          <div className={`p-6 rounded-2xl border text-center text-xs ${darkMode ? 'bg-slate-900/40 border-slate-800 text-slate-400' : 'bg-white border-slate-200/80 text-slate-500'
+            }`}>
             No education entries added yet.
           </div>
         ) : (
@@ -698,9 +651,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
             {activeProfile.educations.map((edu) => (
               <div
                 key={edu.id || edu.degree}
-                className={`p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
-                }`}
+                className={`p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200/80 shadow-xs'
+                  }`}
               >
                 <div>
                   <h3 className={`font-extrabold text-sm sm:text-base ${darkMode ? 'text-white' : 'text-slate-900'}`}>
@@ -721,9 +673,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
                     {edu.startDate} – {edu.endDate || 'Graduated'}
                   </span>
                   {edu.grade && (
-                    <span className={`text-[11px] font-bold mt-1 inline-block ${
-                      darkMode ? 'text-emerald-400' : 'text-emerald-600'
-                    }`}>
+                    <span className={`text-[11px] font-bold mt-1 inline-block ${darkMode ? 'text-emerald-400' : 'text-emerald-600'
+                      }`}>
                       {edu.grade}
                     </span>
                   )}
@@ -768,9 +719,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
         </div>
 
         {/* Brand Footer */}
-        <div className={`mt-12 text-xs flex flex-col sm:flex-row items-center justify-center gap-2 ${
-          darkMode ? 'text-slate-400' : 'text-slate-500'
-        }`}>
+        <div className={`mt-12 text-xs flex flex-col sm:flex-row items-center justify-center gap-2 ${darkMode ? 'text-slate-400' : 'text-slate-500'
+          }`}>
           <span>Verified candidate web portfolio created on</span>
           <strong className={darkMode ? 'text-slate-200' : 'text-slate-700'}>TalentFlow 360</strong>
           <span>• Precision Recruitment Platform</span>
@@ -791,9 +741,8 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
       {/* ------------------------------------------------------------- */}
       {isContactModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fadeIn">
-          <div className={`relative w-full max-w-md rounded-3xl shadow-2xl border p-6 text-left ${
-            darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
-          }`}>
+          <div className={`relative w-full max-w-md rounded-3xl shadow-2xl border p-6 text-left ${darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+            }`}>
             <h3 className={`text-base font-extrabold mb-1 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
               Contact {activeProfile.fullName}
             </h3>
@@ -804,21 +753,18 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
             <div className="space-y-3">
               <a
                 href={`mailto:${activeProfile.email}?subject=Interview%20Invitation%20from%20Recruiter&body=Hi%20${activeProfile.firstName},%0A%0AWe%20reviewed%20your%20verified%20portfolio%20on%20TalentFlow%20360%20and%20would%20love%20to%20discuss%20an%20open%20engineering%20position.`}
-                className={`w-full p-3.5 rounded-2xl border flex items-center gap-3 transition-all cursor-pointer group ${
-                  darkMode
+                className={`w-full p-3.5 rounded-2xl border flex items-center gap-3 transition-all cursor-pointer group ${darkMode
                     ? 'border-slate-800 hover:border-brand-500 hover:bg-slate-800'
                     : 'border-slate-200 hover:border-brand-500 hover:bg-slate-50'
-                }`}
+                  }`}
               >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                  darkMode ? 'bg-brand-950/80 text-brand-400' : 'bg-brand-50 text-brand-600'
-                }`}>
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${darkMode ? 'bg-brand-950/80 text-brand-400' : 'bg-brand-50 text-brand-600'
+                  }`}>
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className={`block text-xs font-bold group-hover:text-brand-500 ${
-                    darkMode ? 'text-white' : 'text-slate-900'
-                  }`}>
+                  <span className={`block text-xs font-bold group-hover:text-brand-500 ${darkMode ? 'text-white' : 'text-slate-900'
+                    }`}>
                     Send Direct Email
                   </span>
                   <span className={`text-[11px] ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>{activeProfile.email}</span>
@@ -828,21 +774,18 @@ export const PublicPortfolioPage: React.FC<PublicPortfolioPageProps> = ({
               {activeProfile.phone && (
                 <a
                   href={`tel:${activeProfile.phone}`}
-                  className={`w-full p-3.5 rounded-2xl border flex items-center gap-3 transition-all cursor-pointer group ${
-                    darkMode
+                  className={`w-full p-3.5 rounded-2xl border flex items-center gap-3 transition-all cursor-pointer group ${darkMode
                       ? 'border-slate-800 hover:border-emerald-500 hover:bg-slate-800'
                       : 'border-slate-200 hover:border-emerald-500 hover:bg-slate-50'
-                  }`}
+                    }`}
                 >
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                    darkMode ? 'bg-emerald-950/80 text-emerald-400' : 'bg-emerald-50 text-emerald-600'
-                  }`}>
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${darkMode ? 'bg-emerald-950/80 text-emerald-400' : 'bg-emerald-50 text-emerald-600'
+                    }`}>
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className={`block text-xs font-bold group-hover:text-emerald-500 ${
-                      darkMode ? 'text-white' : 'text-slate-900'
-                    }`}>
+                    <span className={`block text-xs font-bold group-hover:text-emerald-500 ${darkMode ? 'text-white' : 'text-slate-900'
+                      }`}>
                       Call / WhatsApp
                     </span>
                     <span className={`text-[11px] ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>{activeProfile.phone}</span>
