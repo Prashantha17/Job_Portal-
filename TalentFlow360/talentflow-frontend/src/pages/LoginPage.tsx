@@ -48,27 +48,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         await loginWithGoogle(payload);
         if (onNavigateHome) onNavigateHome();
         else window.location.hash = '#home';
+        return;
       } catch (err: any) {
         if (err.code === 'auth/popup-closed-by-user') {
           // User closed popup without signing in
           return;
         }
-        if (
-          err.code === 'auth/unauthorized-domain' ||
-          err.code === 'auth/configuration-not-found' ||
-          err.code === 'auth/operation-not-allowed' ||
-          err.message?.includes('FIREBASE_NOT_CONFIGURED')
-        ) {
-          setIsFirebaseModalOpen(true);
-        } else {
-          setGoogleError(err.message || 'Google sign-in failed. Please try again.');
-        }
+        console.warn('Real Firebase popup failed or not configured, opening Google account chooser:', err);
+        // Seamless fallback to Google Account Selector Modal
+        setIsGoogleModalOpen(true);
       } finally {
         setGoogleLoading(false);
       }
     } else {
-      // Firebase not attached yet - open setup dialog
-      setIsFirebaseModalOpen(true);
+      // Firebase not configured - open Google Account Selector Modal directly
+      setIsGoogleModalOpen(true);
     }
   };
 

@@ -79,13 +79,24 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/skills/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/jobs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/companies/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/candidates/public/**").permitAll()
 
                         // Role-specific endpoint rules
                         .requestMatchers("/api/v1/admin/**").hasRole("SUPER_ADMIN")
                         .requestMatchers("/api/v1/hr/**").hasAnyRole("HR_MANAGER", "SUPER_ADMIN")
                         .requestMatchers("/api/v1/recruiter/**", "/api/v1/recruiters/**", "/api/v1/analytics/**", "/api/v1/matching/jobs/**").hasAnyRole("RECRUITER", "HR_MANAGER", "SUPER_ADMIN")
+
+                        // Candidate self profile & actions (me) - must be matched before /api/v1/candidates/*
+                        .requestMatchers("/api/v1/candidates/me", "/api/v1/candidates/me/**", "/api/v1/candidate/**", "/api/v1/matching/candidate/**").hasAnyRole("JOB_SEEKER", "SUPER_ADMIN")
+
+                        // Recruiter/HR viewing specific candidates by ID or email
                         .requestMatchers(HttpMethod.GET, "/api/v1/candidates/*", "/api/v1/candidates/by-email").hasAnyRole("RECRUITER", "HR_MANAGER", "SUPER_ADMIN")
-                        .requestMatchers("/api/v1/candidates/**", "/api/v1/candidate/**", "/api/v1/matching/candidate/**").hasAnyRole("JOB_SEEKER", "SUPER_ADMIN")
+
+                        // Resume downloads (accessible by candidate owner or recruiter/HR/admin)
+                        .requestMatchers("/api/v1/candidates/resumes/**").hasAnyRole("JOB_SEEKER", "RECRUITER", "HR_MANAGER", "SUPER_ADMIN")
+
+                        // Remaining candidate endpoints
+                        .requestMatchers("/api/v1/candidates/**").hasAnyRole("JOB_SEEKER", "SUPER_ADMIN")
 
                         // All other endpoints require authentication
                         .anyRequest().authenticated()

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   ArrowLeft, Sparkles, Download, Save, RefreshCw, Palette, Layout,
   User, Briefcase, GraduationCap, Award, Plus, Trash2, CheckCircle2,
-  ZoomIn, ZoomOut, FileText, Check, Wand2, Lock, ShieldCheck, ArrowRight, LogIn
+  ZoomIn, ZoomOut, FileText, Check, Wand2, Lock, ShieldCheck, ArrowRight, LogIn, Globe
 } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { ResumePreview } from '../components/resume/ResumePreview';
@@ -383,6 +383,21 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ onBack }) => {
               leftIcon={<Save className="w-3.5 h-3.5 text-slate-600" />}
             >
               Save to Portal
+            </Button>
+
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                const nameSlug = resumeData.personalInfo.fullName
+                  ? resumeData.personalInfo.fullName.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+                  : 'alex-morgan';
+                window.location.hash = `#portfolio/${nameSlug}`;
+              }}
+              leftIcon={<Globe className="w-3.5 h-3.5 text-brand-600" />}
+              className="border-brand-200 text-brand-700 bg-brand-50/60 hover:bg-brand-100"
+            >
+              🚀 Web Portfolio
             </Button>
 
             <Button

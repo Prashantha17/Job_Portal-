@@ -15,6 +15,7 @@ const RecruiterDashboard = lazy(() => import('./pages/RecruiterDashboard').then(
 const ResumeBuilder = lazy(() => import('./pages/ResumeBuilder').then(m => ({ default: m.ResumeBuilder })));
 const LoginPage = lazy(() => import('./pages/LoginPage').then(m => ({ default: m.LoginPage })));
 const RegisterPage = lazy(() => import('./pages/RegisterPage').then(m => ({ default: m.RegisterPage })));
+const PublicPortfolioPage = lazy(() => import('./pages/PublicPortfolioPage').then(m => ({ default: m.PublicPortfolioPage })));
 const StandaloneAtsScannerModal = lazy(() => import('./components/ats/StandaloneAtsScannerModal').then(m => ({ default: m.StandaloneAtsScannerModal })));
 
 const PageLoadingFallback: React.FC = () => (
@@ -27,6 +28,7 @@ const PageLoadingFallback: React.FC = () => (
 const AppContent: React.FC = () => {
   const { isAuthenticated, openAuthModal } = useAuth();
   const [currentView, setCurrentView] = useState<AppView>('home');
+  const [portfolioSlug, setPortfolioSlug] = useState('alex-morgan');
   const [isAtsScannerOpen, setIsAtsScannerOpen] = useState(false);
 
   const handleOpenAtsScanner = () => {
@@ -41,7 +43,11 @@ const AppContent: React.FC = () => {
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash;
-      if (hash === '#ats-checker') {
+      if (hash.startsWith('#portfolio')) {
+        const slug = hash.replace(/^#portfolio\/?/, '').trim() || 'alex-morgan';
+        setPortfolioSlug(slug);
+        setCurrentView('public-portfolio');
+      } else if (hash === '#ats-checker') {
         if (!isAuthenticated) {
           openAuthModal('login');
         } else {
@@ -84,19 +90,25 @@ const AppContent: React.FC = () => {
       window.location.hash = '#login';
     } else if (view === 'register') {
       window.location.hash = '#register';
+    } else if (view === 'public-portfolio') {
+      window.location.hash = `#portfolio/${portfolioSlug}`;
     } else {
       window.location.hash = '#home';
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const isPortfolioView = currentView === 'public-portfolio';
+
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 font-sans">
-      <Navbar
-        currentView={currentView}
-        onNavigate={handleNavigate}
-        onOpenAtsScanner={handleOpenAtsScanner}
-      />
+      {!isPortfolioView && (
+        <Navbar
+          currentView={currentView}
+          onNavigate={handleNavigate}
+          onOpenAtsScanner={handleOpenAtsScanner}
+        />
+      )}
       
       <main className="flex-1">
         <Suspense fallback={<PageLoadingFallback />}>
@@ -114,6 +126,12 @@ const AppContent: React.FC = () => {
           )}
           {currentView === 'resume-builder' && (
             <ResumeBuilder onBack={() => handleNavigate('home')} />
+          )}
+          {currentView === 'public-portfolio' && (
+            <PublicPortfolioPage
+              identifier={portfolioSlug}
+              onNavigateHome={() => handleNavigate('home')}
+            />
           )}
           {currentView === 'login' && (
             <LoginPage
@@ -136,7 +154,8 @@ const AppContent: React.FC = () => {
         </Suspense>
       </main>
 
-      <Footer />
+      {!isPortfolioView && <Footer />}
+      <AuthModal />
       <AuthModal />
 
       {/* Standalone AI ATS Resume Checker & Mistakes Modal */}

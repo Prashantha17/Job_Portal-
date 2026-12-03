@@ -7,7 +7,7 @@ import { Button } from '../common/Button';
 import { useAuth } from '../../context/AuthContext';
 import { NotificationBell } from '../notification/NotificationBell';
 
-export type AppView = 'home' | 'browse-jobs' | 'candidate-dashboard' | 'recruiter-dashboard' | 'resume-builder' | 'login' | 'register';
+export type AppView = 'home' | 'browse-jobs' | 'candidate-dashboard' | 'recruiter-dashboard' | 'resume-builder' | 'login' | 'register' | 'public-portfolio';
 
 interface NavbarProps {
   currentView?: AppView;

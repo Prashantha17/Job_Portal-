@@ -132,6 +132,11 @@ export const profileService = {
     return response.data;
   },
 
+  getPublicPortfolio: async (identifier: string): Promise<CandidateProfile> => {
+    const response = await api.get<CandidateProfile>(`/api/v1/candidates/public/${encodeURIComponent(identifier)}`);
+    return response.data;
+  },
+
   getCandidateProfileById: async (id: number): Promise<CandidateProfile> => {
     const response = await api.get<CandidateProfile>(`/api/v1/candidates/${id}`);
     return response.data;

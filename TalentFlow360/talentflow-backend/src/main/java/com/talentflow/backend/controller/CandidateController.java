@@ -57,6 +57,13 @@ public class CandidateController {
         return ResponseEntity.ok(profile);
     }
 
+    @GetMapping("/public/{identifier}")
+    @Operation(summary = "Get public candidate portfolio (unauthenticated public link)")
+    public ResponseEntity<CandidateProfileResponse> getPublicPortfolio(@PathVariable String identifier) {
+        CandidateProfileResponse profile = profileService.getPublicPortfolio(identifier);
+        return ResponseEntity.ok(profile);
+    }
+
     @PutMapping("/me")
     @PreAuthorize("hasAnyRole('JOB_SEEKER', 'SUPER_ADMIN')")
     @Operation(summary = "Update current candidate's profile details")

@@ -4,7 +4,7 @@ import {
   ExternalLink, Mail, Phone, MapPin,
   CheckCircle2, Star, Sparkles, X, AlertCircle, ArrowLeft, LogIn, Send, Clock, Check,
   History, Video, Calendar, AlertTriangle, RefreshCw, Upload, Download,
-  MessageSquare, Lightbulb, FileCheck
+  MessageSquare, Lightbulb, FileCheck, Globe, Share2
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import profileService, {
@@ -15,6 +15,7 @@ import profileService, {
   GenerateSummaryResponse,
   downloadResumeFile
 } from '../services/profileService';
+import { PortfolioShareModal } from '../components/candidate/PortfolioShareModal';
 
 // Comprehensive Technical & Non-Technical Skills Catalog
 export const SKILL_CATALOG_GROUPS = [
@@ -207,6 +208,7 @@ export const CandidateDashboard: React.FC<CandidateDashboardProps> = ({ onBackTo
   const [isAddEduOpen, setIsAddEduOpen] = useState(false);
   const [isAddSkillOpen, setIsAddSkillOpen] = useState(false);
   const [isUploadResumeOpen, setIsUploadResumeOpen] = useState(false);
+  const [isPortfolioShareOpen, setIsPortfolioShareOpen] = useState(false);
 
   // AI Professional Summary State
   const [isGeneratingAiSummary, setIsGeneratingAiSummary] = useState(false);
@@ -682,24 +684,85 @@ export const CandidateDashboard: React.FC<CandidateDashboardProps> = ({ onBackTo
     );
   }
 
+  const handleDemoCandidateLogin = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      await login({ email: 'candidate@talentflow360.com', password: 'Candidate@123' });
+      await Promise.all([fetchProfile(), fetchApplications(), fetchInterviews()]);
+    } catch (err: any) {
+      console.error('Demo candidate login failed:', err);
+      setError(err?.message || 'Unable to sign in with demo candidate account.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-16 text-center animate-fadeIn">
+        <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm mb-6">
+          <div className="w-14 h-14 rounded-2xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center mx-auto mb-4">
+            <User className="w-7 h-7" />
+          </div>
+          <h3 className="text-xl font-bold text-slate-900">Candidate Career Hub</h3>
+          <p className="text-sm mt-2 text-slate-600">
+            Sign in as a job seeker to manage your profile, track applications, and share your 1-click portfolio.
+          </p>
+        </div>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Button variant="primary" onClick={() => openAuthModal('login')}>
+            Sign In / Register
+          </Button>
+          <Button variant="outline" onClick={handleDemoCandidateLogin}>
+            1-Click Demo Candidate Login
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   if (error || !profile) {
+    const isRecruiterOrHr = user?.roles?.some(r => r === 'ROLE_RECRUITER' || r === 'ROLE_HR_MANAGER');
     return (
       <div className="max-w-xl mx-auto px-4 py-16 text-center animate-fadeIn">
         <div className="p-6 bg-rose-50 border border-rose-200 rounded-2xl text-rose-800 mb-6">
           <AlertCircle className="w-10 h-10 text-rose-600 mx-auto mb-3" />
-          <h3 className="text-lg font-bold">Profile Loading Error</h3>
-          <p className="text-sm mt-1 text-rose-700">{error || 'Unable to find candidate profile'}</p>
+          <h3 className="text-lg font-bold">
+            {isRecruiterOrHr ? 'Recruiter Account Active' : 'Profile Loading Error'}
+          </h3>
+          <p className="text-sm mt-1 text-rose-700">
+            {isRecruiterOrHr
+              ? `You are currently logged in as ${user?.email} with a Recruiter/HR role. Switch to a candidate account or open the Recruiter Dashboard.`
+              : (error || 'Unable to find candidate profile')}
+          </p>
         </div>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Button variant="primary" onClick={fetchProfile}>
-            Retry
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => login({ email: 'candidate@talentflow360.com', password: 'Candidate@123' }).then(() => fetchProfile())}
-          >
-            1-Click Demo Candidate Login
-          </Button>
+          {isRecruiterOrHr ? (
+            <>
+              <Button variant="primary" onClick={handleDemoCandidateLogin}>
+                Switch to Demo Candidate
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => { window.location.hash = '#recruiter-hub'; }}
+              >
+                Go to Recruiter Dashboard
+              </Button>
+              <Button variant="outline" onClick={logout}>
+                Log Out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="primary" onClick={fetchProfile}>
+                Retry
+              </Button>
+              <Button variant="outline" onClick={handleDemoCandidateLogin}>
+                1-Click Demo Candidate Login
+              </Button>
+            </>
+          )}
         </div>
       </div>
     );
@@ -734,7 +797,16 @@ export const CandidateDashboard: React.FC<CandidateDashboardProps> = ({ onBackTo
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <Button
+            variant="outline"
+            size="sm"
+            className="flex-1 sm:flex-initial text-xs sm:text-sm justify-center border-brand-200 text-brand-700 bg-brand-50/70 hover:bg-brand-100/80 shadow-xs"
+            leftIcon={<Globe className="w-3.5 h-3.5 text-brand-600" />}
+            onClick={() => setIsPortfolioShareOpen(true)}
+          >
+            🚀 1-Click Public Portfolio
+          </Button>
           <Button
             variant="outline"
             size="sm"
@@ -921,13 +993,56 @@ export const CandidateDashboard: React.FC<CandidateDashboardProps> = ({ onBackTo
 
       {/* TAB 1: COMPLETE CANDIDATE PROFILE */}
       {activeTab === 'overview' && (
-        <CandidateProfileFullView
-          profile={profile}
-          isOwner={true}
-          showHeaderBanner={false}
-          onEditProfile={() => setIsEditProfileOpen(true)}
-          onNavigateTab={(tab) => setActiveTab(tab as any)}
-        />
+        <div className="space-y-6">
+          {/* 1-Click Public Portfolio Banner */}
+          <div className="p-5 rounded-2xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-700 text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shrink-0">
+                <Globe className="w-6 h-6 text-brand-200" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="font-extrabold text-sm sm:text-base text-white">
+                    Your Live Web Developer Portfolio is Ready!
+                  </h3>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400 text-slate-900">
+                    Live Public Link
+                  </span>
+                </div>
+                <p className="text-xs text-brand-100 mt-0.5">
+                  Share your verified tech stack, career history, and ATS credentials on LinkedIn, Twitter, and job applications.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => setIsPortfolioShareOpen(true)}
+                className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white text-brand-700 hover:bg-brand-50 text-xs font-bold shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <Share2 className="w-3.5 h-3.5" /> Share Portfolio
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const slug = `${profile.firstName || 'alex'}-${profile.lastName || 'morgan'}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                  window.location.hash = `#portfolio/${slug}`;
+                }}
+                className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5" /> View Live
+              </button>
+            </div>
+          </div>
+
+          <CandidateProfileFullView
+            profile={profile}
+            isOwner={true}
+            showHeaderBanner={false}
+            onEditProfile={() => setIsEditProfileOpen(true)}
+            onNavigateTab={(tab) => setActiveTab(tab as any)}
+          />
+        </div>
       )}
 
       {/* TAB 2: WORK EXPERIENCE */}
@@ -3071,6 +3186,13 @@ export const CandidateDashboard: React.FC<CandidateDashboardProps> = ({ onBackTo
           </div>
         </div>
       )}
+
+      {/* 1-Click Public Portfolio Share Modal */}
+      <PortfolioShareModal
+        isOpen={isPortfolioShareOpen}
+        onClose={() => setIsPortfolioShareOpen(false)}
+        profile={profile}
+      />
     </div>
   );
 };

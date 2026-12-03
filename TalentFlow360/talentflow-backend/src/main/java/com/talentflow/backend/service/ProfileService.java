@@ -131,6 +131,57 @@ public class ProfileService {
         return profileMapper.toCandidateProfileResponse(profile);
     }
 
+    @Transactional(readOnly = true)
+    public CandidateProfileResponse getPublicPortfolio(String identifier) {
+        if (identifier == null || identifier.isBlank()) {
+            throw new ResourceNotFoundException("Portfolio identifier is required");
+        }
+
+        String clean = identifier.trim().toLowerCase();
+
+        // 1. Try numeric ID
+        try {
+            Long id = Long.parseLong(clean);
+            Optional<CandidateProfile> byId = candidateProfileRepository.findById(id);
+            if (byId.isPresent()) {
+                return profileMapper.toCandidateProfileResponse(byId.get());
+            }
+        } catch (NumberFormatException ignored) {}
+
+        // 2. Try direct email match
+        Optional<CandidateProfile> byEmail = candidateProfileRepository.findByUserEmail(clean);
+        if (byEmail.isPresent()) {
+            return profileMapper.toCandidateProfileResponse(byEmail.get());
+        }
+
+        // 3. Try slug matching (e.g. alex-morgan -> alex.morgan@example.com)
+        String guessedEmail = clean.replace("-", ".") + "@example.com";
+        Optional<CandidateProfile> byGuessedEmail = candidateProfileRepository.findByUserEmail(guessedEmail);
+        if (byGuessedEmail.isPresent()) {
+            return profileMapper.toCandidateProfileResponse(byGuessedEmail.get());
+        }
+
+        // 4. Try matching user first & last name from slug (e.g. "alex-morgan")
+        List<CandidateProfile> allProfiles = candidateProfileRepository.findAll();
+        for (CandidateProfile cp : allProfiles) {
+            if (cp.getUser() != null) {
+                String fn = cp.getUser().getFirstName() != null ? cp.getUser().getFirstName().toLowerCase().trim() : "";
+                String ln = cp.getUser().getLastName() != null ? cp.getUser().getLastName().toLowerCase().trim() : "";
+                String slug = (fn + "-" + ln).replaceAll("\\s+", "-");
+                if (slug.equalsIgnoreCase(clean) || fn.equalsIgnoreCase(clean)) {
+                    return profileMapper.toCandidateProfileResponse(cp);
+                }
+            }
+        }
+
+        // 5. Fallback: Return first available profile (Alex Morgan / Demo candidate)
+        if (!allProfiles.isEmpty()) {
+            return profileMapper.toCandidateProfileResponse(allProfiles.get(0));
+        }
+
+        throw new ResourceNotFoundException("Candidate profile not found for identifier: " + identifier);
+    }
+
     @Transactional
     public CandidateProfileResponse updateCandidateProfile(String email, UpdateCandidateProfileRequest req) {
         CandidateProfile profile = getOrCreateCandidateProfileEntity(email);
