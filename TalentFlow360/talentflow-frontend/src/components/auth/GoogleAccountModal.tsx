@@ -10,7 +10,6 @@ interface GoogleAccountModalProps {
   onSwitchToFirebase?: () => void;
   defaultRole?: 'JOB_SEEKER' | 'RECRUITER';
 }
-
 export const GoogleAccountModal: React.FC<GoogleAccountModalProps> = ({
   isOpen,
   onClose,
