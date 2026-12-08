@@ -1,0 +1,156 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+    }
+
+    parameters {
+        choice(
+            name: 'TARGET_ENV',
+            choices: ['auto', 'staging', 'production'],
+            description: 'auto = deploy based on branch (staging/develop -> Staging, main -> Production)'
+        )
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Backend Build & Test') {
+            steps {
+                dir('talentflow-backend') {
+                    script {
+                        if (isUnix()) {
+                            sh 'mvn clean test'
+                        } else {
+                            bat 'mvn clean test'
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Frontend Build') {
+            steps {
+                dir('talentflow-frontend') {
+                    script {
+                        if (isUnix()) {
+                            sh 'npm ci && npm run build'
+                        } else {
+                            bat 'npm ci && npm run build'
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Deploy to Staging (Docker)') {
+            when {
+                expression {
+                    params.TARGET_ENV == 'staging' ||
+                    (params.TARGET_ENV == 'auto' && (env.BRANCH_NAME == 'staging' || env.BRANCH_NAME == 'develop'))
+                }
+            }
+            steps {
+                withCredentials([file(credentialsId: 'talentflow-staging-env', variable: 'STAGING_ENV')]) {
+                    script {
+                        if (isUnix()) {
+                            sh '''
+                                cp "$STAGING_ENV" .env
+                                docker compose -p talentflow-staging down --remove-orphans || true
+                                docker compose -p talentflow-staging up --build -d
+                            '''
+                        } else {
+                            bat '''
+                                copy /Y "%STAGING_ENV%" .env
+                                docker compose -p talentflow-staging down --remove-orphans
+                                docker compose -p talentflow-staging up --build -d
+                            '''
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Staging Health Check') {
+            when {
+                expression {
+                    params.TARGET_ENV == 'staging' ||
+                    (params.TARGET_ENV == 'auto' && (env.BRANCH_NAME == 'staging' || env.BRANCH_NAME == 'develop'))
+                }
+            }
+            steps {
+                script {
+                    if (isUnix()) {
+                        sh '''
+                            for i in $(seq 1 12); do
+                                if curl -sf http://localhost:8081/api/v1/health; then
+                                    exit 0
+                                fi
+                                echo "Waiting for Staging backend ($i/12)..."
+                                sleep 5
+                            done
+                            echo "Staging health check failed"
+                            exit 1
+                        '''
+                    } else {
+                        powershell '''
+                            $ok = $false
+                            for ($i = 1; $i -le 12; $i++) {
+                                try {
+                                    $res = Invoke-RestMethod -Uri "http://localhost:8081/api/v1/health" -TimeoutSec 5
+                                    Write-Host "Staging healthy: $($res | ConvertTo-Json -Compress)"
+                                    $ok = $true
+                                    break
+                                } catch {
+                                    Write-Host "Waiting for Staging backend ($i/12)..."
+                                    Start-Sleep -Seconds 5
+                                }
+                            }
+                            if (-not $ok) { exit 1 }
+                        '''
+                    }
+                }
+            }
+        }
+
+        stage('Promote to Production') {
+            when {
+                expression {
+                    params.TARGET_ENV == 'production' ||
+                    (params.TARGET_ENV == 'auto' && env.BRANCH_NAME == 'main')
+                }
+            }
+            steps {
+                input message: 'Approve deployment to Production?'
+                withCredentials([file(credentialsId: 'talentflow-prod-env', variable: 'PROD_ENV')]) {
+                    script {
+                        if (isUnix()) {
+                            sh '''
+                                cp "$PROD_ENV" .env
+                                docker compose -p talentflow-prod up --build -d
+                            '''
+                        } else {
+                            bat '''
+                                copy /Y "%PROD_ENV%" .env
+                                docker compose -p talentflow-prod up --build -d
+                            '''
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            echo "TalentFlow 360 pipeline finished with status: ${currentBuild.currentResult}"
+        }
+    }
+}

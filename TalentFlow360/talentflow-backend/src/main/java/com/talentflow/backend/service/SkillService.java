@@ -3,7 +3,6 @@ package com.talentflow.backend.service;
 import com.talentflow.backend.dto.profile.SkillDTO;
 import com.talentflow.backend.entity.Skill;
 import com.talentflow.backend.entity.SkillCategory;
-import com.talentflow.backend.exception.ResourceNotFoundException;
 import com.talentflow.backend.mapper.ProfileMapper;
 import com.talentflow.backend.repository.SkillRepository;
 import org.springframework.stereotype.Service;
@@ -61,8 +60,6 @@ public class SkillService {
         String trimmedName = name.trim();
         return skillRepository.findByNameIgnoreCase(trimmedName)
                 .orElseGet(() -> skillRepository.save(
-                        new Skill(trimmedName, category != null ? category : SkillCategory.GENERAL)
-                ));
+                        new Skill(trimmedName, category != null ? category : SkillCategory.GENERAL)));
     }
 }
-
